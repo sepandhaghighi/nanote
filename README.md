@@ -73,11 +73,12 @@ The following keyboard shortcuts are available on desktop browsers:
 | ------- | -------- |
 | Save note | <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>S</kbd> |
 | Toggle Markdown Preview | <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd> |
-| New note | <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd> |
+| New note | <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Alt</kbd>/<kbd>Option</kbd> + <kbd>N</kbd> |
 
 > **Note**
 >
 > On Windows and Linux, use **Ctrl**. On macOS, use **Cmd (⌘)**.
+> On Windows and Linux, use **Alt**. On macOS, use **Option (⌥)**.
 
 ## Local Development
 
