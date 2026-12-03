@@ -765,15 +765,26 @@ DOM.previewToggleButton.addEventListener("click", togglePreview);
 
 document.addEventListener("keydown", (event) => {
   const modifier = event.ctrlKey || event.metaKey;
-  const isSaveShortcut = modifier && event.key.toLowerCase() === "s";
-  const isPreviewShortcut = modifier && event.shiftKey && event.key.toLowerCase() === "m";
+  const key = event.key.toLowerCase();
+
+  const isSaveShortcut = modifier && key === "s";
+  const isPreviewShortcut = modifier && event.shiftKey && key === "m";
+  const isNewNoteShortcut = modifier && event.altKey && key === "n";
+
   if (isSaveShortcut) {
     event.preventDefault();
     DOM.form.requestSubmit();
     return;
   }
+
   if (isPreviewShortcut) {
     event.preventDefault();
     togglePreview();
+    return;
+  }
+
+  if (isNewNoteShortcut) {
+    event.preventDefault();
+    DOM.newNoteButton.click();
   }
 });
