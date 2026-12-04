@@ -71,13 +71,14 @@ The following keyboard shortcuts are available on desktop browsers:
 
 | Action  | Shortcut |
 | ------- | -------- |
-| Save note | <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>S</kbd> |
-| Toggle Markdown Preview | <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd> |
-| New note | <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Alt</kbd>/<kbd>Option</kbd> + <kbd>N</kbd> |
+| Save Note | <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>S</kbd> |
+| Toggle Markdown Preview | <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Alt</kbd>/<kbd>Option</kbd> + <kbd>M</kbd> |
+| New Note | <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Alt</kbd>/<kbd>Option</kbd> + <kbd>N</kbd> |
 
-> **Note**
->
+> [!Note]
 > On Windows and Linux, use **Ctrl**. On macOS, use **Cmd (⌘)**.
+
+> [!Note]
 > On Windows and Linux, use **Alt**. On macOS, use **Option (⌥)**.
 
 ## Local Development
