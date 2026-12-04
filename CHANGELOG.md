@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Draft note
 - `.ghps` config
 ### Changed
+- Markdown preview keyboard shortcut changed to `Ctrl+Alt+M`
 - Messages updated
 - `README.md` updated
 - Unnecessary page reload bug fixed
