@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ## [Unreleased]
 ### Added
 - `Ctrl+Alt+N` keyboard shortcut
+- `Ctrl+Alt+O` keyboard shortcut
 - Draft note
 - `.ghps` config
 ### Changed
