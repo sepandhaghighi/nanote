@@ -768,7 +768,7 @@ document.addEventListener("keydown", (event) => {
   const key = event.key.toLowerCase();
 
   const isSaveShortcut = modifier && key === "s";
-  const isPreviewShortcut = modifier && event.shiftKey && key === "m";
+  const isPreviewShortcut = modifier && event.altKey && key === "m";
   const isNewNoteShortcut = modifier && event.altKey && key === "n";
 
   if (isSaveShortcut) {
