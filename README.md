@@ -74,6 +74,7 @@ The following keyboard shortcuts are available on desktop browsers:
 | Save Note | <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>S</kbd> |
 | Toggle Markdown Preview | <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Alt</kbd>/<kbd>Option</kbd> + <kbd>M</kbd> |
 | New Note | <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Alt</kbd>/<kbd>Option</kbd> + <kbd>N</kbd> |
+| Open Note | <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Alt</kbd>/<kbd>Option</kbd> + <kbd>O</kbd> |
 
 > [!Note]
 > On Windows and Linux, use **Ctrl**. On macOS, use **Cmd (⌘)**.

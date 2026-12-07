@@ -770,6 +770,7 @@ document.addEventListener("keydown", (event) => {
   const isSaveShortcut = modifier && key === "s";
   const isPreviewShortcut = modifier && event.altKey && key === "m";
   const isNewNoteShortcut = modifier && event.altKey && key === "n";
+  const isOpenNoteShortcut = modifier && event.altKey && key === "o";
 
   if (isSaveShortcut) {
     event.preventDefault();
@@ -786,5 +787,11 @@ document.addEventListener("keydown", (event) => {
   if (isNewNoteShortcut) {
     event.preventDefault();
     DOM.newNoteButton.click();
+    return;
+  }
+
+  if (isOpenNoteShortcut) {
+    event.preventDefault();
+    DOM.openNoteButton.click();
   }
 });
