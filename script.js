@@ -799,6 +799,6 @@ document.addEventListener("keydown", (event) => {
 
   if (isCopyNoteShortcut) {
     event.preventDefault();
-    copyNote();
+    DOM.copyNoteButton.click();
   }
 });
