@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - `Ctrl+Alt+O` keyboard shortcut
 - `Ctrl+Alt+C` keyboard shortcut
 - `Ctrl+Alt+D` keyboard shortcut
+- `Ctrl+Alt+A` keyboard shortcut
 - Draft note
 - `.ghps` config
 ### Changed
