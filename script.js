@@ -560,7 +560,7 @@ DOM.clearNoteButton.addEventListener("click", clearNote);
 
 DOM.exportButton.addEventListener("click", () => {
   const data = getRecent();
-  if (!data) {
+  if (data.length === 0) {
     showButtonFeedback(DOM.exportButton, CONFIG.FEEDBACK.ERROR.GENERIC, "error");
     showAlert(CONFIG.MESSAGES.EXPORT_EMPTY, {icon: "error"});
     return;
