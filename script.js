@@ -774,6 +774,8 @@ document.addEventListener("keydown", (event) => {
   const isCopyNoteShortcut = modifier && event.altKey && key === "c";
   const isDownloadNoteShortcut = modifier && event.altKey && key === "d";
   const isAutoSaveShortcut = modifier && event.altKey && key === "a";
+  const isImportShortcut = modifier && event.altKey && key === "i";
+  const isExportShortcut = modifier && event.altKey && key === "e";
 
   if (isSaveShortcut) {
     event.preventDefault();
@@ -814,5 +816,17 @@ document.addEventListener("keydown", (event) => {
   if (isAutoSaveShortcut) {
     event.preventDefault();
     DOM.autoSave.click();
+    return;
+  }
+
+  if (isImportShortcut) {
+    event.preventDefault();
+    DOM.importButton.click();
+    return;
+  }
+
+  if (isExportShortcut) {
+    event.preventDefault();
+    DOM.exportButton.click();
   }
 });
