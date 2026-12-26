@@ -41,6 +41,8 @@ Nanote is a minimal, fast, and lightweight Progressive Web App (PWA) for creatin
 
 - **Markdown Preview** - A Markdown preview of your note content
 
+- **Font Customization** - Customize font family, size, and style with automatically saved preferences
+
 ## Usage
 
 - **New**: Create a new note
@@ -64,6 +66,8 @@ Nanote is a minimal, fast, and lightweight Progressive Web App (PWA) for creatin
 - **Remove**: Remove the current note
 
 - **Remove All**: Remove all notes
+
+- **Text Appearance**: Customize the editor font family, size, and style using the Text Appearance panel
 
 ## Keyboard Shortcuts
 
