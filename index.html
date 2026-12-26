@@ -43,6 +43,40 @@
   </fieldset>
   <p id="last-save"><span aria-hidden="true"><i class="fa-regular fa-clock"></i></span> Last Save: <span id="note-save-date"></span></p>
   <input type="text" id="note-title" placeholder="Title" dir="auto" required>
+  <div id="font-settings">
+    <details>
+      <summary><i class="fa-solid fa-font"></i> Text Appearance</summary>
+      <div class="font-controls">
+        <div class="font-control">
+          <label for="font-family">Font Family</label>
+          <select id="font-family">
+            <option value="system">System UI</option>
+            <option value="arial">Arial</option>
+            <option value="georgia">Georgia</option>
+            <option value="times">Times New Roman</option>
+            <option value="verdana">Verdana</option>
+            <option value="courier">Courier New</option>
+          </select>
+        </div>
+        <div class="font-control">
+          <label for="font-size">Font Size</label>
+          <div class="font-size-control">
+            <input type="range" id="font-size" min="12" max="24" step="1" value="16">
+            <output id="font-size-value" for="font-size">16px</output>
+          </div>
+        </div>
+        <div class="font-control">
+          <label for="font-style">Font Style</label>
+          <select id="font-style">
+            <option value="normal">Normal</option>
+            <option value="italic">Italic</option>
+            <option value="bold">Bold</option>
+            <option value="bold-italic">Bold Italic</option>
+          </select>
+        </div>
+      </div>
+    </details>
+  </div>
   <div id="editor-container">
   <textarea id="note-text" placeholder="Text" dir="auto"></textarea>
   <div id="markdown-preview" class="markdown-body"></div>
