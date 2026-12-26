@@ -78,6 +78,8 @@ The following keyboard shortcuts are available on desktop browsers:
 | Toggle Auto Save | <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Alt</kbd>/<kbd>Option</kbd> + <kbd>A</kbd> |
 | New Note | <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Alt</kbd>/<kbd>Option</kbd> + <kbd>N</kbd> |
 | Open Note | <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Alt</kbd>/<kbd>Option</kbd> + <kbd>O</kbd> |
+| Import Notes | <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Alt</kbd>/<kbd>Option</kbd> + <kbd>I</kbd> |
+| Export Notes | <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Alt</kbd>/<kbd>Option</kbd> + <kbd>E</kbd> |
 
 > [!Note]
 > On Windows and Linux, use **Ctrl**. On macOS, use **Cmd (⌘)**.
