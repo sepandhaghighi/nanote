@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - `Ctrl+Alt+A` keyboard shortcut
 - `Ctrl+Alt+I` keyboard shortcut
 - `Ctrl+Alt+E` keyboard shortcut
+- Font customization (family, size, and style)
 - Draft note
 - `.ghps` config
 ### Changed

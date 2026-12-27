@@ -3,6 +3,7 @@ const CONFIG = {
     RECENT: "recentNotes",
     AUTO_SAVE: "autoSave",
     DRAFT: "draftNote",
+    FONT_PREFERENCES: "fontPreferences",
   },
 
   LIMITS: {
@@ -69,6 +70,47 @@ const CONFIG = {
 
 }
 
+const FONT_SETTINGS = {
+  DEFAULTS: {
+    family: "system",
+    size: 16,
+    style: "normal",
+  },
+
+  FAMILIES: {
+    system: "system-ui, -apple-system, sans-serif",
+    arial: "Arial, sans-serif",
+    georgia: "Georgia, serif",
+    times: "'Times New Roman', serif",
+    verdana: "Verdana, sans-serif",
+    courier: "'Courier New', monospace",
+  },
+
+  STYLES: {
+    normal: {
+      fontStyle: "normal",
+      fontWeight: "400",
+    },
+    italic: {
+      fontStyle: "italic",
+      fontWeight: "400",
+    },
+    bold: {
+      fontStyle: "normal",
+      fontWeight: "700",
+    },
+    "bold-italic": {
+      fontStyle: "italic",
+      fontWeight: "700",
+    },
+  },
+
+  LIMITS: {
+    MIN_SIZE: 12,
+    MAX_SIZE: 24,
+  },
+};
+
 
 const DOM = {
   form: document.getElementById("note-form"),
@@ -97,6 +139,10 @@ const DOM = {
   readingTime: document.getElementById("reading-time"),
   previewToggleButton: document.getElementById("preview-toggle"),
   markdownPreview: document.getElementById("markdown-preview"),
+  fontFamily: document.getElementById("font-family"),
+  fontSize: document.getElementById("font-size"),
+  fontSizeValue: document.getElementById("font-size-value"),
+  fontStyle: document.getElementById("font-style"),
 }
 
 const state = {
@@ -174,6 +220,84 @@ function getAutoSave() {
 
 function setAutoSave(value) {
   localStorage.setItem(CONFIG.STORAGE_KEYS.AUTO_SAVE, value);
+}
+
+
+function getFontPreferences() {
+  const defaults = FONT_SETTINGS.DEFAULTS;
+
+  try {
+    const preferences = JSON.parse(
+      localStorage.getItem(CONFIG.STORAGE_KEYS.FONT_PREFERENCES) || "{}"
+    );
+
+    const family = Object.prototype.hasOwnProperty.call(
+      FONT_SETTINGS.FAMILIES,
+      preferences.family
+    ) ? preferences.family : defaults.family;
+
+    const style = Object.prototype.hasOwnProperty.call(
+      FONT_SETTINGS.STYLES,
+      preferences.style
+    ) ? preferences.style : defaults.style;
+
+    const size = Number(preferences.size);
+
+    return {
+      family,
+      size: Number.isInteger(size)
+        ? Math.min(
+            FONT_SETTINGS.LIMITS.MAX_SIZE,
+            Math.max(FONT_SETTINGS.LIMITS.MIN_SIZE, size)
+          )
+        : defaults.size,
+      style,
+    };
+  } catch {
+    return { ...defaults };
+  }
+}
+
+function setFontPreferences(preferences) {
+  localStorage.setItem(
+    CONFIG.STORAGE_KEYS.FONT_PREFERENCES,
+    JSON.stringify(preferences)
+  );
+}
+
+function applyFontPreferences(preferences) {
+  const fontFamily = FONT_SETTINGS.FAMILIES[preferences.family];
+  const fontStyle = FONT_SETTINGS.STYLES[preferences.style];
+
+  [DOM.noteText, DOM.markdownPreview].forEach(element => {
+    element.style.fontFamily = fontFamily;
+    element.style.fontSize = `${preferences.size}px`;
+    element.style.fontStyle = fontStyle.fontStyle;
+    element.style.fontWeight = fontStyle.fontWeight;
+  });
+}
+
+function updateFontSettings() {
+  const preferences = {
+    family: DOM.fontFamily.value,
+    size: Number(DOM.fontSize.value),
+    style: DOM.fontStyle.value,
+  };
+
+  applyFontPreferences(preferences);
+  DOM.fontSizeValue.textContent = `${preferences.size}px`;
+
+  setFontPreferences(preferences);
+}
+
+function loadFontPreferences() {
+  const preferences = getFontPreferences();
+
+  DOM.fontFamily.value = preferences.family;
+  DOM.fontSize.value = preferences.size;
+  DOM.fontStyle.value = preferences.style;
+
+  updateFontSettings();
 }
 
 function saveDraft() {
@@ -506,6 +630,7 @@ DOM.form.addEventListener("submit", function(e) {
 
 window.addEventListener("DOMContentLoaded", () => {
   renderRecent();
+  loadFontPreferences();
   DOM.autoSave.checked = getAutoSave() === "true";
   const draft = getDraft();
 
@@ -548,6 +673,10 @@ DOM.noteText.addEventListener("input", () => {
 DOM.autoSave.addEventListener("change", () => {
   setAutoSave(DOM.autoSave.checked);
 })
+
+DOM.fontFamily.addEventListener("change", updateFontSettings);
+DOM.fontSize.addEventListener("input", updateFontSettings);
+DOM.fontStyle.addEventListener("change", updateFontSettings);
 
 DOM.newNoteButton.addEventListener("click", () => {
   resetCurrentNote();
