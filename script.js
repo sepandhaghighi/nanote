@@ -281,6 +281,11 @@ function applyFontPreferences(preferences) {
     element.style.fontStyle = fontStyle.fontStyle;
     element.style.fontWeight = fontStyle.fontWeight;
   });
+
+  DOM.noteTitle.style.fontFamily = fontFamily;
+  DOM.noteTitle.style.fontSize = `${preferences.size + 1}px`;
+  DOM.noteTitle.style.fontStyle = "normal";
+  DOM.noteTitle.style.fontWeight = "700";
 }
 
 function updateFontSettings() {
