@@ -192,17 +192,23 @@ function showPrompt(title, defaultValue = "", options = {}) {
 
 function showButtonFeedback(button, message, type = "success", timeout = 1200) {
   if (!button) return;
-  
+
   if (!button.dataset.originalText) {
     button.dataset.originalText = button.innerHTML;
   }
 
+  if (button._feedbackTimeout) {
+    clearTimeout(button._feedbackTimeout);
+  }
+
+  button.classList.remove("success", "error", "cancel");
   button.classList.add("button-feedback", type);
   button.innerHTML = message;
 
-  setTimeout(() => {
+  button._feedbackTimeout = setTimeout(() => {
     button.innerHTML = button.dataset.originalText;
     button.classList.remove("success", "error", "cancel");
+    button._feedbackTimeout = null;
   }, timeout);
 }
 
