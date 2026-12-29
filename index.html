@@ -42,7 +42,6 @@
     <label for="auto-save" id="auto-save-label">Auto Save</label>
   </fieldset>
   <p id="last-save"><span aria-hidden="true"><i class="fa-regular fa-clock"></i></span> Last Save: <span id="note-save-date"></span></p>
-  <input type="text" id="note-title" placeholder="Title" dir="auto" required>
   <div id="font-settings">
     <details>
       <summary><i class="fa-solid fa-font"></i> Text Appearance</summary>
@@ -78,6 +77,7 @@
     </details>
   </div>
   <div id="editor-container">
+  <input type="text" id="note-title" placeholder="Title" dir="auto" required>
   <textarea id="note-text" placeholder="Text" dir="auto"></textarea>
   <div id="markdown-preview" class="markdown-body"></div>
   </div>
