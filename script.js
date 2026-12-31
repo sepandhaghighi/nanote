@@ -731,12 +731,7 @@ DOM.exportButton.addEventListener("click", () => {
     if (!fileName) {
       fileName = CONFIG.FILE.EXPORT_FILE_NAME;
     }
-    const blob = new Blob([JSON.stringify(data)], { type: "application/json" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = fileName;
-    a.click();
-    URL.revokeObjectURL(a.href);
+    downloadFile(JSON.stringify(data), fileName, "application/json");
     showButtonFeedback(DOM.exportButton, CONFIG.FEEDBACK.SUCCESS.EXPORT);
   });
 });
