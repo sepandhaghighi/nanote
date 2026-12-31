@@ -391,6 +391,16 @@ function openNoteFromFile(file) {
   reader.readAsText(file);
 }
 
+function downloadFile(content, filename, mimeType) {
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
 function getMimeType(ext) {
   return CONFIG.FILE.MIME_TYPES[ext] || CONFIG.FILE.FALLBACK_MIME;
 }
@@ -418,12 +428,7 @@ function downloadNote() {
     const parts = cleanName.split(".");
     const ext = parts.length > 1 ? parts.pop().toLowerCase() : "";
     const mime = getMimeType(ext);
-    const blob = new Blob([text], { type: mime });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = cleanName;
-    a.click();
-    URL.revokeObjectURL(a.href);
+    downloadFile(text, cleanName, mime);
     showButtonFeedback(DOM.downloadNoteButton, CONFIG.FEEDBACK.SUCCESS.DONE);
   });
 }
@@ -726,12 +731,7 @@ DOM.exportButton.addEventListener("click", () => {
     if (!fileName) {
       fileName = CONFIG.FILE.EXPORT_FILE_NAME;
     }
-    const blob = new Blob([JSON.stringify(data)], { type: "application/json" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = fileName;
-    a.click();
-    URL.revokeObjectURL(a.href);
+    downloadFile(JSON.stringify(data), fileName, "application/json");
     showButtonFeedback(DOM.exportButton, CONFIG.FEEDBACK.SUCCESS.EXPORT);
   });
 });
