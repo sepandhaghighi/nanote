@@ -428,12 +428,7 @@ function downloadNote() {
     const parts = cleanName.split(".");
     const ext = parts.length > 1 ? parts.pop().toLowerCase() : "";
     const mime = getMimeType(ext);
-    const blob = new Blob([text], { type: mime });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = cleanName;
-    a.click();
-    URL.revokeObjectURL(a.href);
+    downloadFile(text, cleanName, mime);
     showButtonFeedback(DOM.downloadNoteButton, CONFIG.FEEDBACK.SUCCESS.DONE);
   });
 }
