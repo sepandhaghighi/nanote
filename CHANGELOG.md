@@ -22,6 +22,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - `README.md` updated
 - Unnecessary page reload bug fixed
 - `showButtonFeedback` function modified
+- `renderRecent` function modified
+- `Recent Notes` section style updated
 ## [1.0] - 2026-07-19
 ### Added
 - `Ctrl+Shift+M` keyboard shortcut

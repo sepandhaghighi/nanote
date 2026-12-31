@@ -119,6 +119,7 @@ const DOM = {
   lastSave: document.getElementById("last-save"),
   noteSaveDate: document.getElementById("note-save-date"),
   autoSave: document.getElementById("auto-save"),
+  recentDetails: document.getElementById("recent-details"),
   recentItems: document.getElementById("recent-items"),
   saveNoteButton: document.getElementById("save-note"),
   clearNoteButton: document.getElementById("clear-note"),
@@ -604,7 +605,8 @@ function attachRecentEvents(item, spanTitle, spanRemove) {
 function renderRecent(){
   const recent = getRecent();
   DOM.recentItems.innerHTML="";
-  let maxLimit = DOM.recentItems.offsetWidth  / CONFIG.LIMITS.RECENT_TITLE_RATIO;
+  const width = DOM.recentItems.offsetWidth || DOM.recentDetails.offsetWidth;
+  let maxLimit = width / CONFIG.LIMITS.RECENT_TITLE_RATIO;
   recent.forEach(item=>{
     const { li, spanTitle, spanRemove } = createRecentItem(item, maxLimit);
     attachRecentEvents(item, spanTitle, spanRemove)
@@ -754,6 +756,12 @@ DOM.importButton.addEventListener("click", () => {
 });
 
 DOM.removeAllButton.addEventListener("click", removeAllNotes);
+
+DOM.recentDetails.addEventListener("toggle", () => {
+  if (DOM.recentDetails.open) {
+    renderRecent();
+  }
+});
 
 DOM.noteTitle.addEventListener("input", () => {
   DOM.noteTitle.setCustomValidity("");
