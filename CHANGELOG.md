@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Font customization (family, size, and style)
 - Draft note
 - `.ghps` config
+- `downloadFile` function
 ### Changed
 - Markdown preview keyboard shortcut changed to `Ctrl+Alt+M`
 - Messages updated
@@ -23,6 +24,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Unnecessary page reload bug fixed
 - `showButtonFeedback` function modified
 - `renderRecent` function modified
+- `downloadNote` function modified
 - `Recent Notes` section style updated
 ## [1.0] - 2026-07-19
 ### Added
